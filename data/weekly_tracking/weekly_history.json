@@ -1,211 +1,5 @@
 [
   {
-    "date": "2026-09-19",
-    "week": "2026-W37",
-    "data": [
-      {
-        "State": "Alabama",
-        "Cases": 2
-      },
-      {
-        "State": "Alaska",
-        "Cases": 5
-      },
-      {
-        "State": "Arizona",
-        "Cases": 332
-      },
-      {
-        "State": "Arkansas",
-        "Cases": 8
-      },
-      {
-        "State": "California",
-        "Cases": 80
-      },
-      {
-        "State": "Colorado",
-        "Cases": 59
-      },
-      {
-        "State": "Connecticut",
-        "Cases": 4
-      },
-      {
-        "State": "Delaware",
-        "Cases": 23
-      },
-      {
-        "State": "Florida",
-        "Cases": 155
-      },
-      {
-        "State": "Georgia",
-        "Cases": 25
-      },
-      {
-        "State": "Hawaii",
-        "Cases": 2
-      },
-      {
-        "State": "Idaho",
-        "Cases": 18
-      },
-      {
-        "State": "Illinois",
-        "Cases": 31
-      },
-      {
-        "State": "Indiana",
-        "Cases": 25
-      },
-      {
-        "State": "Iowa",
-        "Cases": 31
-      },
-      {
-        "State": "Kansas",
-        "Cases": 93
-      },
-      {
-        "State": "Kentucky",
-        "Cases": 63
-      },
-      {
-        "State": "Louisiana",
-        "Cases": 4
-      },
-      {
-        "State": "Maine",
-        "Cases": 6
-      },
-      {
-        "State": "Maryland",
-        "Cases": 44
-      },
-      {
-        "State": "Massachusetts",
-        "Cases": 2
-      },
-      {
-        "State": "Michigan",
-        "Cases": 44
-      },
-      {
-        "State": "Minnesota",
-        "Cases": 44
-      },
-      {
-        "State": "Mississippi",
-        "Cases": 0
-      },
-      {
-        "State": "Missouri",
-        "Cases": 16
-      },
-      {
-        "State": "Montana",
-        "Cases": 41
-      },
-      {
-        "State": "Nebraska",
-        "Cases": 6
-      },
-      {
-        "State": "Nevada",
-        "Cases": 2
-      },
-      {
-        "State": "New Hampshire",
-        "Cases": 0
-      },
-      {
-        "State": "New Jersey",
-        "Cases": 13
-      },
-      {
-        "State": "New Mexico",
-        "Cases": 119
-      },
-      {
-        "State": "New York",
-        "Cases": 74
-      },
-      {
-        "State": "North Carolina",
-        "Cases": 24
-      },
-      {
-        "State": "North Dakota",
-        "Cases": 74
-      },
-      {
-        "State": "Ohio",
-        "Cases": 164
-      },
-      {
-        "State": "Oklahoma",
-        "Cases": 18
-      },
-      {
-        "State": "Oregon",
-        "Cases": 57
-      },
-      {
-        "State": "Pennsylvania",
-        "Cases": 761
-      },
-      {
-        "State": "Rhode Island",
-        "Cases": 2
-      },
-      {
-        "State": "South Carolina",
-        "Cases": 1003
-      },
-      {
-        "State": "South Dakota",
-        "Cases": 27
-      },
-      {
-        "State": "Tennessee",
-        "Cases": 17
-      },
-      {
-        "State": "Texas",
-        "Cases": 995
-      },
-      {
-        "State": "Utah",
-        "Cases": 716
-      },
-      {
-        "State": "Vermont",
-        "Cases": 3
-      },
-      {
-        "State": "Virginia",
-        "Cases": 184
-      },
-      {
-        "State": "Washington",
-        "Cases": 67
-      },
-      {
-        "State": "West Virginia",
-        "Cases": 2
-      },
-      {
-        "State": "Wisconsin",
-        "Cases": 194
-      },
-      {
-        "State": "Wyoming",
-        "Cases": 17
-      }
-    ]
-  },
-  {
     "date": "2026-09-26",
     "week": "2026-W38",
     "data": [
@@ -1445,6 +1239,213 @@
   {
     "date": "2026-12-05",
     "week": "2026-W48",
+    "cdc_last_updated": "December 03, 2026",
+    "data": [
+      {
+        "State": "Alabama",
+        "Cases": 3
+      },
+      {
+        "State": "Alaska",
+        "Cases": 5
+      },
+      {
+        "State": "Arizona",
+        "Cases": 332
+      },
+      {
+        "State": "Arkansas",
+        "Cases": 8
+      },
+      {
+        "State": "California",
+        "Cases": 81
+      },
+      {
+        "State": "Colorado",
+        "Cases": 61
+      },
+      {
+        "State": "Connecticut",
+        "Cases": 4
+      },
+      {
+        "State": "Delaware",
+        "Cases": 25
+      },
+      {
+        "State": "Florida",
+        "Cases": 158
+      },
+      {
+        "State": "Georgia",
+        "Cases": 39
+      },
+      {
+        "State": "Hawaii",
+        "Cases": 2
+      },
+      {
+        "State": "Idaho",
+        "Cases": 18
+      },
+      {
+        "State": "Illinois",
+        "Cases": 45
+      },
+      {
+        "State": "Indiana",
+        "Cases": 334
+      },
+      {
+        "State": "Iowa",
+        "Cases": 70
+      },
+      {
+        "State": "Kansas",
+        "Cases": 116
+      },
+      {
+        "State": "Kentucky",
+        "Cases": 275
+      },
+      {
+        "State": "Louisiana",
+        "Cases": 4
+      },
+      {
+        "State": "Maine",
+        "Cases": 6
+      },
+      {
+        "State": "Maryland",
+        "Cases": 70
+      },
+      {
+        "State": "Massachusetts",
+        "Cases": 2
+      },
+      {
+        "State": "Michigan",
+        "Cases": 59
+      },
+      {
+        "State": "Minnesota",
+        "Cases": 271
+      },
+      {
+        "State": "Mississippi",
+        "Cases": 0
+      },
+      {
+        "State": "Missouri",
+        "Cases": 40
+      },
+      {
+        "State": "Montana",
+        "Cases": 47
+      },
+      {
+        "State": "Nebraska",
+        "Cases": 6
+      },
+      {
+        "State": "Nevada",
+        "Cases": 2
+      },
+      {
+        "State": "New Hampshire",
+        "Cases": 0
+      },
+      {
+        "State": "New Jersey",
+        "Cases": 14
+      },
+      {
+        "State": "New Mexico",
+        "Cases": 118
+      },
+      {
+        "State": "New York",
+        "Cases": 370
+      },
+      {
+        "State": "North Carolina",
+        "Cases": 24
+      },
+      {
+        "State": "North Dakota",
+        "Cases": 74
+      },
+      {
+        "State": "Ohio",
+        "Cases": 316
+      },
+      {
+        "State": "Oklahoma",
+        "Cases": 18
+      },
+      {
+        "State": "Oregon",
+        "Cases": 58
+      },
+      {
+        "State": "Pennsylvania",
+        "Cases": 1804
+      },
+      {
+        "State": "Rhode Island",
+        "Cases": 2
+      },
+      {
+        "State": "South Carolina",
+        "Cases": 1004
+      },
+      {
+        "State": "South Dakota",
+        "Cases": 27
+      },
+      {
+        "State": "Tennessee",
+        "Cases": 19
+      },
+      {
+        "State": "Texas",
+        "Cases": 995
+      },
+      {
+        "State": "Utah",
+        "Cases": 725
+      },
+      {
+        "State": "Vermont",
+        "Cases": 18
+      },
+      {
+        "State": "Virginia",
+        "Cases": 238
+      },
+      {
+        "State": "Washington",
+        "Cases": 69
+      },
+      {
+        "State": "West Virginia",
+        "Cases": 2
+      },
+      {
+        "State": "Wisconsin",
+        "Cases": 1169
+      },
+      {
+        "State": "Wyoming",
+        "Cases": 17
+      }
+    ]
+  },
+  {
+    "date": "2026-12-06",
+    "week": "2026-W49",
     "cdc_last_updated": "December 03, 2026",
     "data": [
       {
