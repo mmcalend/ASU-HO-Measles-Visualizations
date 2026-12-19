@@ -1445,9 +1445,9 @@
     ]
   },
   {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "week": "2026-W50",
-    "cdc_last_updated": "December 10, 2026",
+    "cdc_last_updated": "December 17, 2026",
     "data": [
       {
         "State": "Alabama",
@@ -1499,15 +1499,15 @@
       },
       {
         "State": "Illinois",
-        "Cases": 46
+        "Cases": 47
       },
       {
         "State": "Indiana",
-        "Cases": 334
+        "Cases": 414
       },
       {
         "State": "Iowa",
-        "Cases": 99
+        "Cases": 98
       },
       {
         "State": "Kansas",
@@ -1515,7 +1515,7 @@
       },
       {
         "State": "Kentucky",
-        "Cases": 319
+        "Cases": 331
       },
       {
         "State": "Louisiana",
@@ -1535,11 +1535,11 @@
       },
       {
         "State": "Michigan",
-        "Cases": 81
+        "Cases": 100
       },
       {
         "State": "Minnesota",
-        "Cases": 336
+        "Cases": 356
       },
       {
         "State": "Mississippi",
@@ -1547,11 +1547,11 @@
       },
       {
         "State": "Missouri",
-        "Cases": 50
+        "Cases": 65
       },
       {
         "State": "Montana",
-        "Cases": 47
+        "Cases": 48
       },
       {
         "State": "Nebraska",
@@ -1575,7 +1575,7 @@
       },
       {
         "State": "New York",
-        "Cases": 391
+        "Cases": 475
       },
       {
         "State": "North Carolina",
@@ -1587,7 +1587,7 @@
       },
       {
         "State": "Ohio",
-        "Cases": 358
+        "Cases": 406
       },
       {
         "State": "Oklahoma",
@@ -1599,7 +1599,7 @@
       },
       {
         "State": "Pennsylvania",
-        "Cases": 1907
+        "Cases": 1983
       },
       {
         "State": "Rhode Island",
@@ -1615,7 +1615,7 @@
       },
       {
         "State": "Tennessee",
-        "Cases": 19
+        "Cases": 20
       },
       {
         "State": "Texas",
@@ -1631,7 +1631,7 @@
       },
       {
         "State": "Virginia",
-        "Cases": 238
+        "Cases": 251
       },
       {
         "State": "Washington",
@@ -1639,15 +1639,15 @@
       },
       {
         "State": "West Virginia",
-        "Cases": 6
+        "Cases": 7
       },
       {
         "State": "Wisconsin",
-        "Cases": 1683
+        "Cases": 2650
       },
       {
         "State": "Wyoming",
-        "Cases": 18
+        "Cases": 63
       }
     ]
   }
