@@ -13,6 +13,7 @@ logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(
 class DataManager:
     # Outbreak tracking constants
     OUTBREAK_START_YEAR = 2025  # The year the current measles outbreak began
+    FIRST_DYNAMIC_YEAR = 2026  # Timeline years from here on come from the CDC feed, not timeline.csv
     
     def __init__(self, data_dir="data", backup_dir="data/backups"):
         """
@@ -37,7 +38,7 @@ class DataManager:
             'usmap_cases': 'https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesMap.json',
             'vaccine_with': 'https://raw.githubusercontent.com/WorldHealthOrganization/epi50-vaccine-impact/refs/tags/v1.0/extern/raw/epi50_measles_vaccine.csv',
             'vaccine_without': 'https://raw.githubusercontent.com/WorldHealthOrganization/epi50-vaccine-impact/refs/tags/v1.0/extern/raw/epi50_measles_no_vaccine.csv',
-            'timeline_dynamic': 'https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesHistory.json'  # For 2026 data
+            'timeline_dynamic': 'https://www.cdc.gov/wcms/vizdata/measles/MeaslesCasesHistory.json'  # For 2026 onward
         }
         
         # Static data file paths (stored in repo)
@@ -230,71 +231,62 @@ class DataManager:
             df[year_col] = df[year_col].astype('Int64')  # Nullable integer
         return df
 
-    def merge_timeline_data(self, static_timeline, dynamic_2026_data):
+    def merge_timeline_data(self, static_timeline, dynamic_data):
         """
-        Merge static timeline data with dynamic 2026 data from CDC API
+        Merge static timeline data with recent years from the CDC API
+
+        Every year from FIRST_DYNAMIC_YEAR onward is taken from the CDC feed, so new
+        years (2027, 2028, ...) appear as soon as CDC publishes them.
         
         Args:
-            static_timeline (pd.DataFrame): Historical timeline from CSV (up to 2025)
-            dynamic_2026_data (pd.DataFrame): 2026 data from CDC API
+            static_timeline (pd.DataFrame): Historical timeline from CSV
+            dynamic_data (pd.DataFrame): Yearly case counts from CDC API
             
         Returns:
-            pd.DataFrame: Merged timeline with historical + 2026 data
+            pd.DataFrame: Merged timeline with historical + CDC data
         """
         try:
             # Make copies to avoid modifying originals
             timeline = static_timeline.copy()
             
-            if dynamic_2026_data is None or dynamic_2026_data.empty:
-                logging.warning("No dynamic 2026 data available, using static data only")
+            if dynamic_data is None or dynamic_data.empty:
+                logging.warning("No dynamic timeline data available, using static data only")
                 return timeline
             
             # Ensure Year column is numeric in both dataframes
             timeline['Year'] = pd.to_numeric(timeline['Year'], errors='coerce')
             
-            # Extract 2026 data from CDC JSON response
-            # The CDC API returns a list of years with case counts
-            data_2026 = dynamic_2026_data.copy()
+            # The CDC API returns a list of years with 'year' and 'cases' columns
+            recent = dynamic_data.rename(columns={'year': 'Year', 'cases': 'Cases'})
+            recent['Year'] = pd.to_numeric(recent['Year'], errors='coerce')
+            recent['Cases'] = pd.to_numeric(recent['Cases'], errors='coerce')
             
-            # Find the 2026 entry
-            # Typically the CDC JSON has 'year' and 'cases' columns
-            if 'year' in data_2026.columns:
-                data_2026.rename(columns={'year': 'Year'}, inplace=True)
-            if 'cases' in data_2026.columns:
-                data_2026.rename(columns={'cases': 'Cases'}, inplace=True)
-            
-            data_2026['Year'] = pd.to_numeric(data_2026['Year'], errors='coerce')
-            data_2026['Cases'] = pd.to_numeric(data_2026['Cases'], errors='coerce')
-            
-            # Get only 2026 data
-            data_2026 = data_2026[data_2026['Year'] == 2026].copy()
+            # Skip years with no count yet, so a blank row can't break the charts
+            recent = recent.dropna(subset=['Year', 'Cases'])
+            recent = recent[recent['Year'] >= self.FIRST_DYNAMIC_YEAR]
             # The CDC feed lists each year once per 'filter' value (e.g. 1985-Present and
-            # 2000-Present), so 2026 appears more than once - keep a single row.
-            data_2026 = data_2026.drop_duplicates(subset='Year', keep='first')
+            # 2000-Present), so years appear more than once - keep a single row for each.
+            recent = recent.drop_duplicates(subset='Year', keep='first').copy()
             
-            if data_2026.empty:
-                logging.warning("No 2026 data found in CDC API response")
+            if recent.empty:
+                logging.warning(f"No data for {self.FIRST_DYNAMIC_YEAR} or later in CDC API response")
                 return timeline
             
-            # Check if 2026 already exists in static data
-            timeline_2025_and_below = timeline[timeline['Year'] < 2026].copy()
+            # CDC counts replace any static row for the same year
+            historical = timeline[~timeline['Year'].isin(recent['Year'])].copy()
             
-            # Add 2026 data
-            # Ensure all required columns exist
+            # Match the static timeline's columns
             for col in timeline.columns:
-                if col not in data_2026.columns:
-                    data_2026[col] = None
+                if col not in recent.columns:
+                    recent[col] = None
+            recent = recent[timeline.columns]
             
-            # Keep only the columns that exist in the static timeline
-            data_2026 = data_2026[timeline.columns]
-            
-            # Combine: historical data + 2026
-            merged_timeline = pd.concat([timeline_2025_and_below, data_2026], ignore_index=True)
+            merged_timeline = pd.concat([historical, recent], ignore_index=True)
             merged_timeline = merged_timeline.sort_values('Year').reset_index(drop=True)
             
-            logging.info(f"Merged timeline: {len(timeline_2025_and_below)} historical rows + {len(data_2026)} 2026 row(s) = {len(merged_timeline)} total")
-            if not data_2026.empty and 'Cases' in data_2026.columns:
-                logging.info(f"2026 data from CDC API: {data_2026['Cases'].values[0]} cases")
+            logging.info(f"Merged timeline: {len(historical)} historical rows + {len(recent)} CDC row(s) = {len(merged_timeline)} total")
+            for year, cases in zip(recent['Year'], recent['Cases']):
+                logging.info(f"{int(year)} data from CDC API: {int(cases)} cases")
             
             return merged_timeline
             
@@ -587,8 +579,8 @@ class DataManager:
                     logging.error(f"No data available for: {key}")
                     return None
 
-        # **NEW: Fetch dynamic 2026 timeline data**
-        logging.info("Attempting to fetch dynamic 2026 timeline data from CDC API...")
+        # **NEW: Fetch dynamic timeline data**
+        logging.info("Attempting to fetch dynamic timeline data from CDC API...")
         dynamic_timeline = self.download_data(self.data_sources['timeline_dynamic'])
         
         if dynamic_timeline is not None:
@@ -602,11 +594,11 @@ class DataManager:
                 if 'year' in dynamic_timeline.columns:
                     dynamic_timeline = self.standardize_year_columns(dynamic_timeline, 'year')
 
-                logging.info(f"Successfully downloaded dynamic 2026 timeline data")
+                logging.info(f"Successfully downloaded dynamic timeline data")
                 # Save backup of dynamic data
                 self.save_backup(dynamic_timeline, 'timeline_dynamic')
         else:
-            logging.warning("Failed to download dynamic 2026 timeline data - will use static data only")
+            logging.warning("Failed to download dynamic timeline data - will use static data only")
             dynamic_timeline = None
 
         # Process and merge data
@@ -619,7 +611,7 @@ class DataManager:
         
         Args:
             raw_data (dict): Dictionary of raw datasets
-            dynamic_timeline (pd.DataFrame): Optional dynamic 2026 timeline data from CDC API
+            dynamic_timeline (pd.DataFrame): Optional dynamic timeline data from CDC API
             
         Returns:
             dict: Dictionary of processed datasets
@@ -627,16 +619,16 @@ class DataManager:
         processed = {}
         
         try:
-            # Timeline data - merge static with dynamic 2026 data
+            # Timeline data - merge static with dynamic CDC data
             timeline = raw_data['timeline'].copy()
             if 'Year' in timeline.columns:
                 timeline['Year'] = pd.to_numeric(timeline['Year'], errors='coerce')
             
-            # Merge with dynamic 2026 data if available
+            # Merge with dynamic CDC data if available
             if dynamic_timeline is not None and not dynamic_timeline.empty:
                 timeline = self.merge_timeline_data(timeline, dynamic_timeline)
             else:
-                logging.info("Using static timeline data (no dynamic 2026 data)")
+                logging.info("Using static timeline data (no dynamic data)")
             
             processed['timeline'] = timeline
             logging.info("Processed timeline data successfully")
